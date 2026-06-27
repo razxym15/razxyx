@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RazxStore - Cyberpunk Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #e0e0e0;
+            font-family: 'Rajdhani', sans-serif;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: rgba(13, 13, 22, 0.95);
+            border-radius: 24px;
+            padding: 28px 24px 40px;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            box-shadow: 0 0 80px rgba(0, 240, 255, 0.04);
+            position: relative;
+            overflow: visible;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glow-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f0ff, #00f0ff, transparent);
+            margin: 0 -24px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            position: relative;
+        }
+
+        /* ========== LIVE TEXT BERJALAN ========== */
+        .live-text {
+            background: rgba(0, 240, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.08);
+            border-radius: 30px;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: glowPulse 2s infinite;
+        }
+
+        .live-text .marquee {
+            display: flex;
+            animation: marquee 18s linear infinite;
+            white-space: nowrap;
+        }
+
+        .live-text .marquee span {
+            color: #00f0ff;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 0 30px;
+            flex-shrink: 0;
+        }
+
+        .live-text .marquee i {
+            color: #00f0ff;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 240, 255, 0.02);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 240, 255, 0.06);
+            }
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            text-align: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 30px;
+            padding: 2px 16px;
+            font-size: 10px;
+            color: #00f0ff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        .header h1 .cyan {
+            color: #00f0ff;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+        .header h1 .white {
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .header .subtitle {
+            color: #667788;
+            font-size: 13px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            font-weight: 300;
+        }
+
+        .header .subtitle i {
+            color: #00f0ff;
+            margin: 0 8px;
+            font-size: 6px;
+        }
+
+        /* ========== CATEGORY ========== */
+        .category {
+            margin-bottom: 28px;
+        }
+
+        .category-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            font-weight: 600;
+            color: #00f0ff;
+            border-left: 3px solid #00f0ff;
+            padding-left: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .category-title i {
+            font-size: 16px;
+            color: #00f0ff;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-left: 6px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-item:hover {
+            background: rgba(0, 240, 255, 0.04);
+            border-color: rgba(0, 240, 255, 0.08);
+            transform: translateX(4px);
+        }
+
+        .product-item.active {
+            border-color: rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.06);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.04);
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d0dce8;
+        }
+
+        .product-name i {
+            color: #00f0ff;
+            font-size: 16px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #00f0ff;
+            background: rgba(0, 240, 255, 0.06);
+            padding: 4px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            border: 1px solid rgba(0, 240, 255, 0.08);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .category-header {
+            padding-left: 6px;
+            color: #00f0ff;
+            font-weight: 600;
+            margin: 10px 0 4px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.6;
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* ========== FORM ========== */
+        .form-section {
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 18px;
+            padding: 26px 24px;
+            margin-top: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+            opacity: 0.3;
+        }
+
+        .form-section h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .form-section .sub {
+            color: #556677;
+            font-size: 13px;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .form-section .sub i {
+            color: #00f0ff;
+        }
+
+        .selected-product-display {
+            background: rgba(0, 240, 255, 0.04);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 240, 255, 0.06);
+            color: #00f0ff;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .selected-product-display .tag {
+            background: rgba(0, 240, 255, 0.08);
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: #00f0ff;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .selected-product-display span {
+            color: #d0dce8;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #8899aa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-group label i {
+            color: #00f0ff;
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            color: #e0e6f0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.04);
+            background: rgba(0, 240, 255, 0.02);
+        }
+
+        .form-group input::placeholder {
+            color: #445566;
+            font-weight: 300;
+        }
+
+        .form-group select option {
+            background: #1a2333;
+            color: #e0e6f0;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .payment-option {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+
+        .payment-option:hover {
+            background: rgba(0, 240, 255, 0.04);
+            border-color: rgba(0, 240, 255, 0.1);
+        }
+
+        .payment-option.selected {
+            border-color: rgba(0, 240, 255, 0.4);
+            background: rgba(0, 240, 255, 0.06);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.04);
+        }
+
+        .payment-option .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .payment-option .icon.dana {
+            background: rgba(0, 200, 80, 0.12);
+            color: #00d860;
+            border: 1px solid rgba(0, 200, 80, 0.08);
+        }
+
+        .payment-option .icon.qris {
+            background: rgba(0, 240, 255, 0.08);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.08);
+        }
+
+        .payment-option .info .name {
+            font-weight: 700;
+            font-size: 17px;
+            color: #e0e6f0;
+        }
+
+        .payment-option .info .detail {
+            font-size: 12px;
+            color: #667788;
+            font-weight: 300;
+        }
+
+        .payment-option .check {
+            color: #00f0ff;
+            opacity: 0;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .payment-option.selected .check {
+            opacity: 1;
+        }
+
+        .payment-option .glow-dot {
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            width: 8px;
+            height: 8px;
+            background: #00f0ff;
+            border-radius: 50%;
+            opacity: 0;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        .payment-option.selected .glow-dot {
+            opacity: 1;
+        }
+
+        .payment-detail {
+            margin: 14px 0 18px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.06);
+            display: none;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .payment-detail.show {
+            display: flex;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-detail .icon-small {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00f0ff;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .payment-detail .content {
+            color: #c8d4e0;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .payment-detail .content strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .payment-detail .content .highlight {
+            color: #00f0ff;
+            font-weight: 600;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00b8c8, #00e8ff);
+            color: #0a0a0f;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: #8899aa;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e0e6f0;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #00c853, #00e676);
+            color: #0a0a0f;
+            box-shadow: 0 0 40px rgba(0, 200, 80, 0.1);
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(0, 200, 80, 0.2);
+        }
+
+        .btn-danger {
+            background: rgba(255, 0, 0, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 0, 0, 0.25);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .result-box {
+            background: rgba(0, 240, 255, 0.02);
+            border: 1px solid rgba(0, 240, 255, 0.06);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        .result-box .label {
+            color: #556677;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-box .label .pulse {
+            width: 8px;
+            height: 8px;
+            background: #00f0ff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .result-box .prompt {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 16px 18px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 8px 0 16px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            color: #b7f0b1;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.7;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        .btn-group .copy-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            color: #8899aa;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-group .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e0e6f0;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 28px;
+            color: #445566;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 20px;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #00f0ff;
+        }
+        .footer-note .sep {
+            color: #334455;
+            font-size: 8px;
+        }
+
+        .admin-link {
+            color: #00f0ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .admin-link:hover {
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        /* ========== ADMIN PANEL ========== */
+        .admin-panel {
+            display: none;
+            margin-top: 30px;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            padding-top: 24px;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .admin-panel h2 {
+            font-family: 'Orbitron', monospace;
+            color: #00f0ff;
+            font-size: 18px;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .admin-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+
+        .admin-card h3 {
+            font-size: 14px;
+            color: #00f0ff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+
+        .admin-card .form-group {
+            margin-bottom: 10px;
+        }
+        .admin-card .form-group input {
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+        .admin-card .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            color: #e0e6f0;
+            font-size: 14px;
+            outline: none;
+        }
+        .admin-card .form-group select:focus {
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+        .admin-card .form-group select option {
+            background: #1a2333;
+            color: #e0e6f0;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 8px 10px;
+            color: #667788;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto 20px;
+            background: rgba(13, 13, 22, 0.95);
+            padding: 30px 30px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            text-align: center;
+        }
+
+        .login-form h3 {
+            font-family: 'Orbitron', monospace;
+            color: #00f0ff;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .login-form .sub {
+            color: #667788;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            color: #e0e6f0;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .login-form input:focus {
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .login-form .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8899aa;
+            font-size: 13px;
+            margin: 6px 0 14px;
+            justify-content: flex-start;
+            cursor: pointer;
+        }
+
+        .login-form .remember input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #00f0ff;
+        }
+
+        .login-form .error {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .login-toggle {
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .login-toggle button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #667788;
+            padding: 6px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .login-toggle button:hover {
+            background: rgba(0, 240, 255, 0.05);
+            color: #00f0ff;
+        }
+
+        .logout-btn {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px 12px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-item {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 10px 14px;
+            }
+            .product-name {
+                font-size: 14px;
+            }
+            .product-price {
+                font-size: 13px;
+                padding: 3px 14px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-group .btn,
+            .btn-group .copy-btn {
+                width: 100%;
+            }
+            .form-section {
+                padding: 18px 14px;
+            }
+            .login-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+
+        <!-- ========== LIVE TEXT BERJALAN ========== -->
+        <div class="live-text" id="liveText">
+            <div class="marquee" id="marqueeText"></div>
+        </div>
+
+        <!-- ========== HEADER ========== -->
+        <div class="header">
+            <div class="badge"><i class="fas fa-bolt"></i> CYBERPUNK EDITION</div>
+            <h1><span class="cyan">RAZX</span><span class="white">STORE</span></h1>
+            <div class="subtitle"><i class="fas fa-circle"></i> MODULE &amp; FILE MARKET <i class="fas fa-circle"></i></div>
+        </div>
+
+        <div class="glow-line"></div>
+
+        <!-- ========== LIST PRODUK STATIC ========== -->
+        <div id="productList">
+            <!-- MODULE -->
+            <div class="category">
+                <div class="category-title"><i class="fas fa-cubes"></i> // LIST MODULE</div>
+                <div class="product-list">
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> MODULE MFW FSO</div>
+                    <div class="product-item" data-name="MFW FSO 62%" data-price="5000">
+                        <span class="product-name"><i class="fas fa-microchip"></i> MFW FSO 62%</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+                    <div class="product-item" data-name="MFW FSO 74%" data-price="10000">
+                        <span class="product-name"><i class="fas fa-microchip"></i> MFW FSO 74%</span>
+                        <span class="product-price">Rp 10.000</span>
+                    </div>
+                    <div class="product-item" data-name="MFW FSO 94%" data-price="15000">
+                        <span class="product-name"><i class="fas fa-microchip"></i> MFW FSO 94%</span>
+                        <span class="product-price">Rp 15.000</span>
+                    </div>
+
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> MODULE AIMTRICK</div>
+                    <div class="product-item" data-name="Aimtrick Pirate" data-price="10000">
+                        <span class="product-name"><i class="fas fa-crosshairs"></i> Aimtrick Pirate</span>
+                        <span class="product-price">Rp 10.000</span>
+                    </div>
+                    <div class="product-item" data-name="Aimtrick Xact" data-price="7000">
+                        <span class="product-name"><i class="fas fa-crosshairs"></i> Aimtrick Xact</span>
+                        <span class="product-price">Rp 7.000</span>
+                    </div>
+                    <div class="product-item" data-name="Aimtrick Xcel" data-price="5000">
+                        <span class="product-name"><i class="fas fa-crosshairs"></i> Aimtrick Xcel</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> MODULE RAJA MOBI</div>
+                    <div class="product-item" data-name="Module AIM Setting V7" data-price="5000">
+                        <span class="product-name"><i class="fas fa-cog"></i> Module AIM Setting V7</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+                    <div class="product-item" data-name="Module AIM Setting V8" data-price="10000">
+                        <span class="product-name"><i class="fas fa-cog"></i> Module AIM Setting V8</span>
+                        <span class="product-price">Rp 10.000</span>
+                    </div>
+
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> MODULE BOSTER</div>
+                    <div class="product-item" data-name="[RXZ] Module Boster" data-price="5000">
+                        <span class="product-name"><i class="fas fa-bolt"></i> [RXZ] Module Boster</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> MODULE GOODTRICK</div>
+                    <div class="product-item" data-name="Goodtrick V1 (No Reso)" data-price="5000">
+                        <span class="product-name"><i class="fas fa-magic"></i> Goodtrick V1 (No Reso)</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+                    <div class="product-item" data-name="Goodtrick V1 (Reso)" data-price="5000">
+                        <span class="product-name"><i class="fas fa-magic"></i> Goodtrick V1 (Reso)</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILE OB54 -->
+            <div class="category">
+                <div class="category-title"><i class="fas fa-file-code"></i> // LIST FILE OB54</div>
+                <div class="product-list">
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> R4 HEADSHOT</div>
+                    <div class="product-item" data-name="R4 Headshot 36%" data-price="3000">
+                        <span class="product-name"><i class="fas fa-bullseye"></i> R4 Headshot 36%</span>
+                        <span class="product-price">Rp 3.000</span>
+                    </div>
+                    <div class="product-item" data-name="R4 Headshot 47%" data-price="5000">
+                        <span class="product-name"><i class="fas fa-bullseye"></i> R4 Headshot 47%</span>
+                        <span class="product-price">Rp 5.000</span>
+                    </div>
+                    <div class="category-header"><i class="fas fa-chevron-right"></i> R5 HEADSHOT</div>
+                    <div class="product-item" data-name="R5 Headshot 65%" data-price="7000">
+                        <span class="product-name"><i class="fas fa-bullseye"></i> R5 Headshot 65%</span>
+                        <span class="product-price">Rp 7.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PRODUK DINAMIS (DARI ADMIN) ========== -->
+        <div id="dynamicProductList"></div>
+
+        <div class="glow-line"></div>
+
+        <!-- ========== ORDER FORM ========== -->
+        <div class="form-section">
+            <h2>// ORDER</h2>
+            <p class="sub"><i class="fas fa-arrow-right"></i> KLIK PRODUK DI ATAS • ISI DATA • GENERATE</p>
+
+            <div class="selected-product-display">
+                <span class="tag">SELECTED</span>
+                <span id="selectedProductDisplay">—</span>
+            </div>
+
+            <form id="orderForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> IDENTITY</label>
+                    <input type="text" id="customerName" placeholder="Nama lengkap" required />
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> CONTACT</label>
+                    <input type="tel" id="customerWa" placeholder="628123456789" required />
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> PAYMENT</label>
+                    <div class="payment-methods">
+                        <div class="payment-option" data-value="DANA">
+                            <div class="icon dana"><i class="fas fa-circle"></i></div>
+                            <div class="info">
+                                <div class="name">DANA</div>
+                                <div class="detail">083125550342</div>
+                            </div>
+                            <div class="check"><i class="fas fa-check-circle"></i></div>
+                            <div class="glow-dot"></div>
+                        </div>
+                        <div class="payment-option" data-value="QRIS">
+                            <div class="icon qris"><i class="fas fa-qrcode"></i></div>
+                            <div class="info">
+                                <div class="name">QRIS</div>
+                                <div class="detail">Scan QR • Chat Admin</div>
+                            </div>
+                            <div class="check"><i class="fas fa-check-circle"></i></div>
+                            <div class="glow-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-detail" id="paymentDetail">
+                    <div class="icon-small"><i class="fas fa-info-circle"></i></div>
+                    <div class="content">
+                        <span class="highlight" id="paymentDetailTitle">DANA</span> &rarr;
+                        <strong id="paymentDetailContent">083125550342</strong> a/n RazxStore
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-code"></i> GENERATE PROMPT</button>
+            </form>
+
+            <div class="result-box" id="resultBox">
+                <div class="label"><span class="pulse"></span> PROMPT GENERATED</div>
+                <div class="prompt" id="promptText"></div>
+                <div class="btn-group">
+                    <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> COPY</button>
+                    <button class="btn btn-wa" id="waBtn"><i class="fab fa-whatsapp"></i> SEND</button>
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo"></i> RESET</button>
+        </div>
+
+        <!-- ========== ADMIN TOGGLE ========== -->
+        <div class="login-toggle">
+            <button id="adminToggleBtn"><i class="fas fa-user-shield"></i> ADMIN PANEL</button>
+        </div>
+
+        <!-- ========== ADMIN PANEL ========== -->
+        <div class="admin-panel" id="adminPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                <h2><i class="fas fa-terminal"></i> // ADMIN PANEL</h2>
+                <button class="logout-btn" id="logoutBtn" style="display:none;"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
+            </div>
+
+            <div id="loginForm" class="login-form">
+                <h3>LOGIN ADMIN</h3>
+                <p class="sub">Masukkan username & password</p>
+                <input type="text" id="adminUser" placeholder="Username" />
+                <input type="password" id="adminPass" placeholder="Password" />
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe" /> Ingat Saya
+                </label>
+                <button class="btn btn-primary" id="loginBtn" style="width:100%;padding:12px;">LOGIN</button>
+                <div id="loginError" class="error"></div>
+            </div>
+
+            <div id="adminContent" style="display:none;">
+                <div class="admin-grid">
+                    <div>
+                        <div class="admin-card" style="margin-bottom:16px;">
+                            <h3><i class="fas fa-bolt"></i> LIVE TEXT</h3>
+                            <div class="form-group">
+                                <input type="text" id="editLiveText" placeholder="Ubah live text" />
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="updateLiveTextBtn"><i class="fas fa-save"></i> UPDATE</button>
+                        </div>
+
+                        <div class="admin-card" style="margin-bottom:16px;">
+                            <h3><i class="fas fa-folder"></i> TAMBAH KATEGORI</h3>
+                            <div class="form-group">
+                                <label style="font-size:11px;color:#667788;text-transform:uppercase;letter-spacing:1px;">Pilih Tipe Kategori</label>
+                                <select id="categoryTypeSelect">
+                                    <option value="module">📦 Module</option>
+                                    <option value="file">📁 File</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size:11px;color:#667788;text-transform:uppercase;letter-spacing:1px;">Nama Kategori</label>
+                                <input type="text" id="newCategoryNameInput" placeholder="Contoh: MODULE AIMBOT / R6 HEADSHOT" />
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size:11px;color:#667788;text-transform:uppercase;letter-spacing:1px;">Icon (FontAwesome)</label>
+                                <input type="text" id="newCategoryIcon" placeholder="fa-cubes" value="fa-cubes" />
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="addCategoryBtn"><i class="fas fa-plus"></i> TAMBAH</button>
+                        </div>
+
+                        <div class="admin-card">
+                            <h3><i class="fas fa-list"></i> DAFTAR KATEGORI</h3>
+                            <div id="categoryList"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="admin-card" style="margin-bottom:16px;">
+                            <h3><i class="fas fa-plus-circle"></i> TAMBAH PRODUK</h3>
+                            <div class="form-group">
+                                <input type="text" id="newProductName" placeholder="Nama produk" />
+                            </div>
+                            <div class="form-group">
+                                <input type="number" id="newProductPrice" placeholder="Harga" />
+                            </div>
+                            <div class="form-group">
+                                <select id="newProductCategory"></select>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="newProductIcon" placeholder="Icon (fa-microchip)" value="fa-microchip" />
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="addProductBtn"><i class="fas fa-plus"></i> TAMBAH</button>
+                        </div>
+
+                        <div class="admin-card">
+                            <h3><i class="fas fa-box"></i> DAFTAR PRODUK</h3>
+                            <div style="max-height:400px;overflow-y:auto;">
+                                <table class="admin-table">
+                                    <thead><tr><th>Nama</th><th>Harga</th><th>Action</th></tr></thead>
+                                    <tbody id="productTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span><i class="fas fa-shield-alt"></i> RAZXSTORE</span>
+            <span class="sep">•</span>
+            <span><i class="fas fa-circle" style="color:#00f0ff;font-size:6px;"></i> CYBERPUNK MARKET</span>
+            <span class="sep">•</span>
+            <span>ADMIN: <a href="https://wa.me/6285126691720" class="admin-link" target="_blank">wa.me/6285126691720</a></span>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  RAZXSTORE - FIXED VERSION
+        //  Semua duplikat dihapus, admin panel berfungsi penuh
+        // ============================================================
+
+        // ---------- DEFAULT DATA ----------
+        const DEFAULT_DATA = {
+            liveText: '🔥 HARGA MURAH • AMAN & TERPERCAYA • FILE & MODULE 100% AMAN 🔥',
+            categories: [
+                { id: 1, name: 'MODULE MFW FSO', icon: 'fa-microchip', type: 'module' },
+                { id: 2, name: 'MODULE AIMTRICK', icon: 'fa-crosshairs', type: 'module' },
+                { id: 3, name: 'MODULE RAJA MOBI', icon: 'fa-cog', type: 'module' },
+                { id: 4, name: 'MODULE BOSTER', icon: 'fa-bolt', type: 'module' },
+                { id: 5, name: 'MODULE GOODTRICK', icon: 'fa-magic', type: 'module' },
+                { id: 6, name: 'R4 HEADSHOT', icon: 'fa-bullseye', type: 'file' },
+                { id: 7, name: 'R5 HEADSHOT', icon: 'fa-bullseye', type: 'file' }
+            ],
+            products: [
+                { id: 1, name: 'MFW FSO 62%', price: 5000, category_id: 1, icon: 'fa-microchip' },
+                { id: 2, name: 'MFW FSO 74%', price: 10000, category_id: 1, icon: 'fa-microchip' },
+                { id: 3, name: 'MFW FSO 94%', price: 15000, category_id: 1, icon: 'fa-microchip' },
+                { id: 4, name: 'Aimtrick Pirate', price: 10000, category_id: 2, icon: 'fa-crosshairs' },
+                { id: 5, name: 'Aimtrick Xact', price: 7000, category_id: 2, icon: 'fa-crosshairs' },
+                { id: 6, name: 'Aimtrick Xcel', price: 5000, category_id: 2, icon: 'fa-crosshairs' },
+                { id: 7, name: 'Module AIM Setting V7', price: 5000, category_id: 3, icon: 'fa-cog' },
+                { id: 8, name: 'Module AIM Setting V8', price: 10000, category_id: 3, icon: 'fa-cog' },
+                { id: 9, name: '[RXZ] Module Boster', price: 5000, category_id: 4, icon: 'fa-bolt' },
+                { id: 10, name: 'Goodtrick V1 (No Reso)', price: 5000, category_id: 5, icon: 'fa-magic' },
+                { id: 11, name: 'Goodtrick V1 (Reso)', price: 5000, category_id: 5, icon: 'fa-magic' },
+                { id: 12, name: 'R4 Headshot 36%', price: 3000, category_id: 6, icon: 'fa-bullseye' },
+                { id: 13, name: 'R4 Headshot 47%', price: 5000, category_id: 6, icon: 'fa-bullseye' },
+                { id: 14, name: 'R5 Headshot 65%', price: 7000, category_id: 7, icon: 'fa-bullseye' }
+            ]
+        };
+
+        // ---------- STORAGE ----------
+        function loadData() {
+            try {
+                const stored = localStorage.getItem('razxstore_data');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && parsed.categories && parsed.products && parsed.categories.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {}
+            localStorage.setItem('razxstore_data', JSON.stringify(DEFAULT_DATA));
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData(data) {
+            localStorage.setItem('razxstore_data', JSON.stringify(data));
+        }
+
+        let data = loadData();
+
+        // ---------- HELPERS ----------
+        function nextId(arr) {
+            if (arr.length === 0) return 1;
+            return Math.max(...arr.map(a => a.id)) + 1;
+        }
+
+        // ID kategori statis yang sudah hardcoded di HTML
+        const STATIC_CATEGORY_IDS = [1, 2, 3, 4, 5, 6, 7];
+
+        // ---------- UPDATE MARQUEE ----------
+        function updateMarquee() {
+            const text = data.liveText;
+            const marquee = document.getElementById('marqueeText');
+            let html = '';
+            for (let i = 0; i < 5; i++) {
+                html += `<span>${text}</span><i class="fas fa-bolt"></i>`;
+            }
+            marquee.innerHTML = html;
+            const el = document.getElementById('editLiveText');
+            if (el) el.value = text;
+        }
+
+        // ---------- RENDER PRODUK DINAMIS (dari admin) ----------
+        function renderDynamicProducts() {
+            const container = document.getElementById('dynamicProductList');
+            if (!container) return;
+
+            const newCategories = data.categories.filter(c => !STATIC_CATEGORY_IDS.includes(c.id));
+
+            if (newCategories.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            newCategories.forEach(cat => {
+                const produk = data.products.filter(p => p.category_id === cat.id);
+                if (produk.length === 0) return;
+                const icon = cat.type === 'file' ? 'fa-file-code' : 'fa-cubes';
+                html += `<div class="category">
+                            <div class="category-title"><i class="fas ${icon}"></i> // ${cat.name}</div>
+                            <div class="product-list">`;
+                produk.forEach(p => {
+                    html += `<div class="product-item" data-name="${p.name}" data-price="${p.price}">
+                                <span class="product-name"><i class="fas ${p.icon}"></i> ${p.name}</span>
+                                <span class="product-price">Rp ${p.price.toLocaleString('id-ID')}</span>
+                            </div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // ---------- RENDER ADMIN CATEGORIES ----------
+        function renderAdminCategories() {
+            const container = document.getElementById('categoryList');
+            if (!container) return;
+
+            let html =
+            '<table class="admin-table"><thead><tr><th>Nama</th><th>Tipe</th><th>Icon</th><th>Action</th></tr></thead><tbody>';
+            data.categories.forEach(c => {
+                const typeLabel = c.type === 'module' ? '📦 Module' : '📁 File';
+                const badge = STATIC_CATEGORY_IDS.includes(c.id) ?
+                    '<span style="color:#667788;font-size:10px;">(Default)</span>' :
+                    '<span style="color:#00f0ff;font-size:10px;">(BARU)</span>';
+                html += `<tr>
+                            <td>${c.name} ${badge}</td>
+                            <td><span style="font-size:10px;color:#667788;">${typeLabel}</span></td>
+                            <td><i class="fas ${c.icon}"></i></td>
+                            <td><button class="btn btn-danger btn-sm" onclick="deleteCategory(${c.id})"><i class="fas fa-trash"></i></button></td>
+                        </tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+
+            // Update dropdown produk
+            const select = document.getElementById('newProductCategory');
+            if (select) {
+                select.innerHTML = '';
+                data.categories.forEach(c => {
+                    select.innerHTML +=
+                        `<option value="${c.id}">${c.name} (${c.type === 'module' ? 'Module' : 'File'})</option>`;
+                });
+            }
+        }
+
+        // ---------- RENDER ADMIN PRODUCTS ----------
+        function renderAdminProducts() {
+            const tbody = document.getElementById('productTableBody');
+            if (!tbody) return;
+            let html = '';
+            data.products.forEach(p => {
+                html += `<tr>
+                            <td><i class="fas ${p.icon}"></i> ${p.name}</td>
+                            <td>Rp ${p.price.toLocaleString('id-ID')}</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>`;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // ---------- RENDER ALL ----------
+        function renderAll() {
+            updateMarquee();
+            renderDynamicProducts();
+            // Jika admin panel terbuka dan sudah login, render ulang
+            const panel = document.getElementById('adminPanel');
+            const content = document.getElementById('adminContent');
+            if (panel && panel.classList.contains('show') && content && content.style.display === 'block') {
+                renderAdminCategories();
+                renderAdminProducts();
+            }
+        }
+
+        // ============================================================
+        //  ADMIN LOGIN / LOGOUT
+        // ============================================================
+        let isLoggedIn = false;
+
+        function checkRememberedLogin() {
+            try {
+                const saved = localStorage.getItem('razx_admin_remember');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.username === 'razxyx' && parsed.password === '02040715') {
+                        return true;
+                    }
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function doLogin(user, pass, remember) {
+            if (user === 'razxyx' && pass === '02040715') {
+                isLoggedIn = true;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'inline-flex';
+                document.getElementById('loginError').textContent = '';
+                renderAdminCategories();
+                renderAdminProducts();
+                document.getElementById('adminToggleBtn').innerHTML =
+                    '<i class="fas fa-user-shield"></i> ADMIN PANEL <span style="color:#00f0ff;">●</span>';
+
+                if (remember) {
+                    localStorage.setItem('razx_admin_remember', JSON.stringify({ username: user, password: pass }));
+                } else {
+                    localStorage.removeItem('razx_admin_remember');
+                }
+                return true;
+            } else {
+                document.getElementById('loginError').textContent = '❌ Username atau password salah!';
+                return false;
+            }
+        }
+
+        function doLogout() {
+            isLoggedIn = false;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminContent').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('adminToggleBtn').innerHTML = '<i class="fas fa-user-shield"></i> ADMIN PANEL';
+            localStorage.removeItem('razx_admin_remember');
+        }
+
+        // ---------- EVENT: LOGIN ----------
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const remember = document.getElementById('rememberMe').checked;
+            doLogin(user, pass, remember);
+        });
+
+        // Enter key pada login form
+        document.getElementById('adminPass').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+        document.getElementById('adminUser').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+
+        // ---------- EVENT: LOGOUT ----------
+        document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+        // ---------- EVENT: TOGGLE ADMIN PANEL ----------
+        document.getElementById('adminToggleBtn').addEventListener('click', function() {
+            const panel = document.getElementById('adminPanel');
+            if (panel.classList.contains('show')) {
+                panel.classList.remove('show');
+                this.innerHTML = '<i class="fas fa-user-shield"></i> ADMIN PANEL';
+                // Jika logout, kita tidak perlu reset state, biarkan saja
+            } else {
+                panel.classList.add('show');
+                this.innerHTML = '<i class="fas fa-user-shield"></i> ADMIN PANEL <span style="color:#00f0ff;">●</span>';
+
+                // Cek remember login
+                if (checkRememberedLogin() && !isLoggedIn) {
+                    // Auto login dengan remember
+                    doLogin('razxyx', '02040715', true);
+                }
+
+                if (!isLoggedIn) {
+                    document.getElementById('loginForm').style.display = 'block';
+                    document.getElementById('adminContent').style.display = 'none';
+                    document.getElementById('logoutBtn').style.display = 'none';
+                } else {
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('adminContent').style.display = 'block';
+                    document.getElementById('logoutBtn').style.display = 'inline-flex';
+                    renderAdminCategories();
+                    renderAdminProducts();
+                }
+            }
+        });
+
+        // ============================================================
+        //  UPDATE LIVE TEXT
+        // ============================================================
+        document.getElementById('updateLiveTextBtn').addEventListener('click', function() {
+            const text = document.getElementById('editLiveText').value.trim();
+            if (text) {
+                data.liveText = text;
+                saveData(data);
+                updateMarquee();
+                alert('✅ Live text berhasil diupdate!');
+            } else {
+                alert('⚠️ Masukkan teks terlebih dahulu!');
+            }
+        });
+
+        // ============================================================
+        //  ADD CATEGORY
+        // ============================================================
+        document.getElementById('addCategoryBtn').addEventListener('click', function() {
+            const type = document.getElementById('categoryTypeSelect').value;
+            const name = document.getElementById('newCategoryNameInput').value.trim();
+            const icon = document.getElementById('newCategoryIcon').value.trim() || 'fa-cubes';
+
+            if (!name) {
+                alert('⚠️ Masukkan nama kategori!');
+                return;
+            }
+
+            const newCat = {
+                id: nextId(data.categories),
+                name: name.toUpperCase(),
+                icon: icon,
+                type: type === 'file' ? 'file' : 'module'
+            };
+            data.categories.push(newCat);
+            saveData(data);
+            renderAll();
+            // Jika admin panel terbuka, render ulang
+            if (document.getElementById('adminContent').style.display === 'block') {
+                renderAdminCategories();
+                renderAdminProducts();
+            }
+            document.getElementById('newCategoryNameInput').value = '';
+            document.getElementById('newCategoryIcon').value = 'fa-cubes';
+            alert('✅ Kategori "' + name.toUpperCase() + '" berhasil ditambahkan!');
+        });
+
+        // ============================================================
+        //  DELETE CATEGORY
+        // ============================================================
+        window.deleteCategory = function(id) {
+            if (STATIC_CATEGORY_IDS.includes(id)) {
+                alert('⚠️ Kategori default tidak bisa dihapus!');
+                return;
+            }
+            if (confirm('⚠️ Hapus kategori ini? Semua produk di dalamnya akan terhapus!')) {
+                data.categories = data.categories.filter(c => c.id !== id);
+                data.products = data.products.filter(p => p.category_id !== id);
+                saveData(data);
+                renderAll();
+                if (document.getElementById('adminContent').style.display === 'block') {
+                    renderAdminCategories();
+                    renderAdminProducts();
+                }
+                alert('✅ Kategori berhasil dihapus!');
+            }
+        };
+
+        // ============================================================
+        //  ADD PRODUCT
+        // ============================================================
+        document.getElementById('addProductBtn').addEventListener('click', function() {
+            const name = document.getElementById('newProductName').value.trim();
+            const price = parseInt(document.getElementById('newProductPrice').value);
+            const category_id = parseInt(document.getElementById('newProductCategory').value);
+            const icon = document.getElementById('newProductIcon').value.trim() || 'fa-microchip';
+
+            if (!name) { alert('⚠️ Masukkan nama produk!'); return; }
+            if (!price || price <= 0) { alert('⚠️ Masukkan harga yang valid!'); return; }
+            if (!category_id) { alert('⚠️ Pilih kategori!'); return; }
+
+            const newProduct = { id: nextId(data.products), name, price, category_id, icon };
+            data.products.push(newProduct);
+            saveData(data);
+            renderAll();
+            if (document.getElementById('adminContent').style.display === 'block') {
+                renderAdminCategories();
+                renderAdminProducts();
+            }
+            document.getElementById('newProductName').value = '';
+            document.getElementById('newProductPrice').value = '';
+            document.getElementById('newProductIcon').value = 'fa-microchip';
+            alert('✅ Produk berhasil ditambahkan!');
+        });
+
+        // ============================================================
+        //  DELETE PRODUCT
+        // ============================================================
+        window.deleteProduct = function(id) {
+            if (confirm('Hapus produk ini?')) {
+                data.products = data.products.filter(p => p.id !== id);
+                saveData(data);
+                renderAll();
+                if (document.getElementById('adminContent').style.display === 'block') {
+                    renderAdminCategories();
+                    renderAdminProducts();
+                }
+                alert('✅ Produk berhasil dihapus!');
+            }
+        };
+
+        // ============================================================
+        //  KLIK PRODUK (static + dinamis)
+        // ============================================================
+        let selectedProductName = '';
+        let selectedProductPrice = '';
+
+        document.getElementById('app').addEventListener('click', function(e) {
+            const item = e.target.closest('.product-item');
+            if (!item) return;
+            document.querySelectorAll('.product-item').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+            const name = item.dataset.name;
+            const price = item.dataset.price;
+            if (name && price) {
+                selectedProductName = name;
+                selectedProductPrice = `Rp ${parseInt(price).toLocaleString('id-ID')}`;
+                document.getElementById('selectedProductDisplay').textContent = `${name}  •  ${selectedProductPrice}`;
+            }
+        });
+
+        // ============================================================
+        //  PAYMENT SELECTION
+        // ============================================================
+        let selectedPayment = '';
+
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedPayment = this.dataset.value;
+                const detail = document.getElementById('paymentDetail');
+                const title = document.getElementById('paymentDetailTitle');
+                const content = document.getElementById('paymentDetailContent');
+                detail.classList.add('show');
+                if (selectedPayment === 'DANA') {
+                    title.textContent = 'DANA';
+                    content.textContent = '083125550342 a/n RazxStore';
+                } else {
+                    title.textContent = 'QRIS';
+                    content.textContent = 'chat admin untuk scan QR';
+                }
+            });
+        });
+
+        // ============================================================
+        //  ORDER FORM
+        // ============================================================
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('customerName').value.trim();
+            const wa = document.getElementById('customerWa').value.trim();
+
+            if (!name) { alert('Masukkan nama!'); return; }
+            if (!wa) { alert('Masukkan nomor WA!'); return; }
+            if (!selectedProductName) { alert('Klik produk di daftar atas!'); return; }
+            if (!selectedPayment) { alert('Pilih metode pembayaran!'); return; }
+
+            const prompt = `╭━━〔 ORDER RAZXSTORE 〕━━╮
+        │
+        ├ 👤 Nama: ${name}
+        ├ 📱 WA: ${wa}
+        ├ 📦 Produk: ${selectedProductName}
+        ├ 💰 Harga: ${selectedProductPrice}
+        ├ 💳 Metode: ${selectedPayment}
+        │
+        ╰━━━━━━━━━━━━━━━━━━━━━╯
+        📌 Admin: wa.me/6285126691720`;
+
+            document.getElementById('promptText').textContent = prompt;
+            document.getElementById('resultBox').classList.add('show');
+            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ============================================================
+        //  COPY & WA BUTTONS
+        // ============================================================
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const text = document.getElementById('promptText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                this.innerHTML = '✅ COPIED';
+                setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> COPY'; }, 2000);
+            }).catch(() => {
+                const range = document.createRange();
+                range.selectNode(document.getElementById('promptText'));
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                window.getSelection().removeAllRanges();
+                this.innerHTML = '✅ COPIED';
+                setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> COPY'; }, 2000);
+            });
+        });
+
+        document.getElementById('waBtn').addEventListener('click', function() {
+            const text = document.getElementById('promptText').textContent;
+            window.open(`https://wa.me/6285126691720?text=${encodeURIComponent(text)}`, '_blank');
+        });
+
+        // ============================================================
+        //  RESET
+        // ============================================================
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('orderForm').reset();
+            selectedProductName = '';
+            selectedProductPrice = '';
+            selectedPayment = '';
+            document.getElementById('selectedProductDisplay').textContent = '—';
+            document.getElementById('resultBox').classList.remove('show');
+            document.getElementById('paymentDetail').classList.remove('show');
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.product-item').forEach(el => el.classList.remove('active'));
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        // Sembunyikan logout button awal
+        document.getElementById('logoutBtn').style.display = 'none';
+
+        // Cek remember login saat halaman dimuat
+        if (checkRememberedLogin()) {
+            // Auto login
+            doLogin('razxyx', '02040715', true);
+            // Admin panel tetap tertutup, tapi state login sudah aktif
+            // Saat user klik admin panel nanti akan langsung masuk
+        }
+
+        // Render semua
+        renderAll();
+    </script>
+
+</body>
+</html>
